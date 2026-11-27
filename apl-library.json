@@ -1,0 +1,16 @@
+{
+  "name": "re",
+  "version": "1.0.0",
+  "title": "مكتبة re للغة APL",
+  "description": "كلمات عربية إضافية للغة APL (re).",
+  "entry": "re_funcs.py",
+  "license": "PSF-2.0",
+  "python": ">=3.9",
+  "requires": [],
+  "keywords": [
+    "apl",
+    "arabic",
+    "re"
+  ],
+  "homepage": "https://github.com/AmmarBasha2011/apl-re"
+}
