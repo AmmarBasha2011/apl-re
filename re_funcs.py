@@ -75,5 +75,5 @@ RE_CONSTANT_PATTERN = r"(?<!\w)(" + "|".join(sorted(RE_CONSTANTS.keys(), key=len
 
 # Import detection
 IMPORT_NAME = "re"
-IMPORT_CHECK = "re\."
+IMPORT_CHECK = r"re\."
 IMPORT_STATEMENT = "import re"
