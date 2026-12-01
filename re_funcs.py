@@ -2,8 +2,11 @@
 APL - Regular Expression Library Functions
 Transpiles Arabic regex keywords to Python re module calls
 """
+import re
 
 RE_FUNCS = {
+    "تحقق_نمط": "_apl_re.test",
+    "استخرج_أول": "_apl_re.first",
     # بحث (Searching)
     "بحث_نمطي": "re.search",
     "بحث_شامل": "re.findall",
@@ -52,6 +55,10 @@ RE_HELP = [
     "# أخرى",
     "جمع_نمط(نمط)          - تجميع النمط (للأداء)",
     "هرب(نص)               - هروب الأحرف الخاصة",
+    "# جاهزة (Ready-made)",
+    "تحقق_نمط(نمط, نص)      - صواب لو النمط موجود",
+    "استخرج_أول(نمط, نص)    - أول تطابق أو لا_شيء",
+    "نمط_حروف_عربية / نمط_أرقام_عربية / نمط_بريد / نمط_رابط / نمط_موبايل_مصري",
 ]
 
 # Common regex patterns (constants)
@@ -69,6 +76,12 @@ RE_CONSTANTS = {
     "نمط_نجمة": "r'\\*'",
     "نمط_زائد": "r'\\+'",
     "نمط_علامة_استفهام": "r'\\?'",
+    # أنماط جاهزة (Ready-made patterns)
+    "نمط_حروف_عربية": "r'[\u0600-\u06FF]+'",
+    "نمط_أرقام_عربية": "r'[٠-٩0-9]+'",
+    "نمط_بريد": "r'[\\w.+-]+@[\\w-]+\\.[\\w.]+'",
+    "نمط_رابط": "r'https?://[^\\s]+'",
+    "نمط_موبايل_مصري": "r'01[0-9]{9}'",
 }
 
 RE_CONSTANT_PATTERN = r"(?<!\w)(" + "|".join(sorted(RE_CONSTANTS.keys(), key=len, reverse=True)) + r")(?!\s*\()(?!\w)"
@@ -76,4 +89,16 @@ RE_CONSTANT_PATTERN = r"(?<!\w)(" + "|".join(sorted(RE_CONSTANTS.keys(), key=len
 # Import detection
 IMPORT_NAME = "re"
 IMPORT_CHECK = r"re\."
-IMPORT_STATEMENT = "import re"
+IMPORT_STATEMENT = ("import re; from core.libraries import registry as _apl_reg; "
+                    "_apl_re = _apl_reg.module(next(e for e in _apl_reg.entries() if e['module'] == 're_funcs'))")
+
+
+def test(pattern, text):
+    """تحقق_نمط: هل النمط موجود في النص؟ (صواب/خطأ)"""
+    return re.search(pattern, str(text)) is not None
+
+
+def first(pattern, text):
+    """استخرج_أول: أول تطابق كنص، أو لا_شيء لو مفيش."""
+    m = re.search(pattern, str(text))
+    return m.group(0) if m else None
