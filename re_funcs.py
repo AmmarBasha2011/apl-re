@@ -20,8 +20,8 @@ RE_FUNCS = {
     "قسم_نمطي": "re.split",
     
     # تجميع (Groups)
-    "مجموعة_نمطية": "re.group",
-    "مجموعات_نمطية": "re.groups",
+    "مجموعة_نمطية": "_apl_re.group",
+    "مجموعات_نمطية": "_apl_re.groups",
     
     # مطابقة (Matching)
     "مطابقة": "re.fullmatch",
@@ -49,8 +49,8 @@ RE_HELP = [
     "# تقسيم (Splitting)",
     "قسم_نمطي(نمط, نص)     - تقسيم بالنمط",
     "# تجميع (Groups)",
-    "مجموعة_نمطية(رقم)     - مجموعة محددة",
-    "مجموعات_نمطية()       - كل المجموعات",
+    "مجموعة_نمطية(مطابقة, رقم=0) - مجموعة محددة من نتيجة بحث",
+    "مجموعات_نمطية(مطابقة) - كل المجموعات من نتيجة بحث",
     "# مطابقة (Matching)",
     "مطابقة(نمط, نص)       - مطابقة كاملة",
     "# أخرى",
@@ -103,3 +103,13 @@ def first(pattern, text):
     """استخرج_أول: أول تطابق كنص، أو لا_شيء لو مفيش."""
     m = re.search(pattern, str(text))
     return m.group(0) if m else None
+
+
+def group(match, index=0):
+    """مجموعة_نمطية: مجموعة من نتيجة re.search/re.match (لا_شيء لو المطابقة فاضية)."""
+    return match.group(index) if match is not None else None
+
+
+def groups(match):
+    """مجموعات_نمطية: كل المجموعات كـ tuple (لا_شيء لو المطابقة فاضية)."""
+    return match.groups() if match is not None else None
