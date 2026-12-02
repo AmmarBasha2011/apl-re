@@ -31,6 +31,7 @@ RE_FUNCS = {
     
     # هروب (Escaping)
     "هرب": "re.escape",
+    "بحث_كامل": "re.fullmatch",
 }
 
 RE_PATTERN = r"(?<![\w.\u0600-\u06FF])(" + "|".join(sorted(RE_FUNCS.keys(), key=len, reverse=True)) + r")\s*\("
